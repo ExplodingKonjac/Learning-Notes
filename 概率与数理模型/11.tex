@@ -31,3 +31,316 @@ $$
 若总体 $X$ 为连续型，将 $p(x; \theta)$ 替换为概率密度函数 $f(x; \theta)$，同样可以得到似然函数的定义。
 
 大部分时候，$L(\theta)$ 关于 $\theta$ 可微，此时可以解出 $L(\theta)$ 的极大值。
+
+\subsection{区间估计}
+
+设 $\theta$ 为待估参数，$\alpha \in (0, 1)$。若统计量 $\hat{\theta}_1(X_1, \dots, X_n)$、$\hat{\theta}_2(X_1, \dots, X_n)$ 满足
+$$
+\prob{\hat{\theta}_1 < \theta < \hat{\theta}_2} = 1 - \alpha
+$$
+则称 $(\hat{\theta}_1, \hat{\theta}_2)$ 为 $\theta$ 的置信度为 $1 - \alpha$ 的\textbf{置信区间}，$\hat{\theta}_1, \hat{\theta}_2$ 分别为\textbf{置信下限}与\textbf{置信上限}，$1 - \alpha$ 称为\textbf{置信度}（或\textbf{置信水平}）。
+
+区间长度 $\hat{\theta}_2 - \hat{\theta}_1$ 越小，估计精度越高；$\alpha$ 越小，可靠程度越高，但区间长度往往增大。$\alpha$ 确定后通常选取长度最小的置信区间。
+
+\subsubsection{枢轴量法}
+
+\begin{enumerate}
+    \item 构造只含待估参数 $\theta$（不含其它未知参数）且分布已知、不依赖于 $\theta$ 的样本函数 $g(X_1, \dots, X_n, \theta)$，称为\textbf{枢轴量}。
+    \item 取常数 $a, b$ 使得 $\prob{a < g(X_1, \dots, X_n, \theta) < b} = 1 - \alpha$。
+    \item 由 $a < g(X_1, \dots, X_n, \theta) < b$ 解出 $\underline{\theta} < \theta < \overline{\theta}$，即得置信区间 $(\underline{\theta}, \overline{\theta})$。
+\end{enumerate}
+
+\subsubsection{单个正态总体的置信区间}
+
+设总体 $X \sim N(\mu, \sigma^2)$，$\overline{X}$ 为样本均值，$S^2 = \frac{1}{n - 1} \sum_{i = 1}^{n} (X_i - \overline{X})^2$ 为样本方差：
+
+\begin{enumerate}
+    \item $\sigma^2$ 已知，估计 $\mu$：取 $Z = \frac{\overline{X} - \mu}{\sigma / \sqrt{n}} \sim N(0, 1)$，置信区间为
+    $$
+    \ab(\overline{X} - z_{\alpha / 2} \frac{\sigma}{\sqrt{n}},\ \overline{X} + z_{\alpha / 2} \frac{\sigma}{\sqrt{n}})
+    $$
+    \item $\sigma^2$ 未知，估计 $\mu$：取 $T = \frac{\overline{X} - \mu}{S / \sqrt{n}} \sim t(n - 1)$，置信区间为
+    $$
+    \ab(\overline{X} - t_{\alpha / 2}(n - 1) \frac{S}{\sqrt{n}},\ \overline{X} + t_{\alpha / 2}(n - 1) \frac{S}{\sqrt{n}})
+    $$
+    \item $\mu$ 已知，估计 $\sigma^2$：取 $Q = \sum_{i = 1}^{n} \ab(\frac{X_i - \mu}{\sigma})^2 \sim \chi^2(n)$，置信区间为
+    $$
+    \ab(\frac{\sum_{i = 1}^{n} (X_i - \mu)^2}{\chi^2_{\alpha / 2}(n)},\ \frac{\sum_{i = 1}^{n} (X_i - \mu)^2}{\chi^2_{1 - \alpha / 2}(n)})
+    $$
+    \item $\mu$ 未知，估计 $\sigma^2$：取 $K = \frac{(n - 1) S^2}{\sigma^2} \sim \chi^2(n - 1)$，置信区间为
+    $$
+    \ab(\frac{(n - 1) S^2}{\chi^2_{\alpha / 2}(n - 1)},\ \frac{(n - 1) S^2}{\chi^2_{1 - \alpha / 2}(n - 1)})
+    $$
+\end{enumerate}
+
+\subsubsection{单侧置信区间}
+
+若统计量 $\underline{\theta}$ 或 $\overline{\theta}$ 满足 $\prob{\theta > \underline{\theta}} = 1 - \alpha$ 或 $\prob{\theta < \overline{\theta}} = 1 - \alpha$，则称 $(\underline{\theta}, +\infty)$ 或 $(-\infty, \overline{\theta})$ 为置信度为 $1 - \alpha$ 的\textbf{单侧置信区间}，$\underline{\theta}$、$\overline{\theta}$ 分别为\textbf{单侧置信下限}与\textbf{单侧置信上限}。
+
+例如对 $X \sim N(\mu, \sigma^2)$（$\mu, \sigma^2$ 均未知），$\mu$ 的单侧置信下限与 $\sigma^2$ 的单侧置信上限分别为
+$$
+\underline{\mu} = \overline{X} - t_\alpha(n - 1) \frac{S}{\sqrt{n}}, \qquad \overline{\sigma^2} = \frac{(n - 1) S^2}{\chi^2_{1 - \alpha}(n - 1)}
+$$
+
+\subsection{作业}
+
+\begin{problem}
+    习题 7.1
+    \begin{solution}
+        样本容量 $n = 8$，总体均值 $\mu$ 的矩估计值为样本均值
+        $$
+        \hat{\mu} = \overline{x} = \frac{1}{8} \sum_{i = 1}^{8} x_i = 74.002\ (\text{mm})
+        $$
+        计算得 $\sum_{i = 1}^{8} (x_i - \overline{x})^2 = 4.8 \times 10^{-5}$，故总体方差 $\sigma^2$ 的矩估计值为
+        $$
+        \hat{\sigma}^2 = \frac{1}{8} \sum_{i = 1}^{8} (x_i - \overline{x})^2 = 6 \times 10^{-6}\ (\text{mm}^2)
+        $$
+        样本方差为
+        $$
+        s^2 = \frac{1}{7} \sum_{i = 1}^{8} (x_i - \overline{x})^2 = \frac{4.8 \times 10^{-5}}{7} \approx 6.857 \times 10^{-6}\ (\text{mm}^2)
+        $$
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.2
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 总体的一阶矩为
+            $$
+            \expect{X} = \int_{c}^{+ \infty} x \cdot \theta c^\theta x^{-(\theta + 1)} \dd{x} = \theta c^\theta \int_{c}^{+ \infty} x^{-\theta} \dd{x} = \frac{\theta c}{\theta - 1}
+            $$
+            令 $\frac{\theta c}{\theta - 1} = \overline{X}$，解得 $\theta$ 的矩估计量与矩估计值分别为
+            $$
+            \hat{\theta} = \frac{\overline{X}}{\overline{X} - c}, \qquad \hat{\theta} = \frac{\overline{x}}{\overline{x} - c}
+            $$
+            \item[\textbf{2)}] 总体的一阶矩为
+            $$
+            \expect{X} = \int_{0}^{1} x \cdot \sqrt{\theta} x^{\sqrt{\theta} - 1} \dd{x} = \sqrt{\theta} \int_{0}^{1} x^{\sqrt{\theta}} \dd{x} = \frac{\sqrt{\theta}}{\sqrt{\theta} + 1}
+            $$
+            令 $\frac{\sqrt{\theta}}{\sqrt{\theta} + 1} = \overline{X}$，解得 $\sqrt{\theta} = \frac{\overline{X}}{1 - \overline{X}}$，故 $\theta$ 的矩估计量与矩估计值分别为
+            $$
+            \hat{\theta} = \ab(\frac{\overline{X}}{1 - \overline{X}})^2, \qquad \hat{\theta} = \ab(\frac{\overline{x}}{1 - \overline{x}})^2
+            $$
+            \item[\textbf{3)}] 总体 $X \sim b(m, p)$，其一阶矩为 $\expect{X} = m p$。令 $m p = \overline{X}$，解得 $p$ 的矩估计量与矩估计值分别为
+            $$
+            \hat{p} = \frac{\overline{X}}{m}, \qquad \hat{p} = \frac{\overline{x}}{m}
+            $$
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.4
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 总体期望为
+            $$
+            \expect{X} = 1 \cdot \theta^2 + 2 \cdot 2 \theta (1 - \theta) + 3 \cdot (1 - \theta)^2 = 3 - 2 \theta
+            $$
+            样本均值为 $\overline{x} = \frac{1 + 2 + 1}{3} = \frac{4}{3}$。令 $3 - 2 \theta = \frac{4}{3}$，解得 $\theta$ 的矩估计值为 $\hat{\theta} = \frac{5}{6}$。
+
+            对于最大似然估计，由样本值 $x_1 = 1, x_2 = 2, x_3 = 1$ 得似然函数
+            $$
+            L(\theta) = \theta^2 \cdot 2 \theta (1 - \theta) \cdot \theta^2 = 2 \theta^5 (1 - \theta)
+            $$
+            取对数得 $\ln L(\theta) = \ln 2 + 5 \ln \theta + \ln (1 - \theta)$。令
+            $$
+            \frac{\dd{\ln L(\theta)}}{\dd{\theta}} = \frac{5}{\theta} - \frac{1}{1 - \theta} = 0
+            $$
+            解得 $\theta$ 的最大似然估计值为 $\hat{\theta} = \frac{5}{6}$。
+            \item[\textbf{2)}] 由 $X \sim \pi(\lambda)$ 知 $\expect{X} = \lambda$，令 $\lambda = \overline{X}$，得 $\lambda$ 的矩估计量为 $\hat{\lambda} = \overline{X}$。
+
+            似然函数为
+            $$
+            L(\lambda) = \prod_{i = 1}^{n} \frac{\lambda^{x_i} \E^{-\lambda}}{x_i!} = \frac{\lambda^{\sum_{i = 1}^{n} x_i} \E^{-n \lambda}}{\prod_{i = 1}^{n} x_i!}
+            $$
+            取对数得 $\ln L(\lambda) = \ab(\sum_{i = 1}^{n} x_i) \ln \lambda - n \lambda - \sum_{i = 1}^{n} \ln (x_i!)$。令
+            $$
+            \frac{\dd{\ln L(\lambda)}}{\dd{\lambda}} = \frac{1}{\lambda} \sum_{i = 1}^{n} x_i - n = 0
+            $$
+            解得 $\hat{\lambda} = \overline{x}$，故 $\lambda$ 的最大似然估计量为 $\hat{\lambda} = \overline{X}$。
+            \item[\textbf{3)}] 似然函数为
+            $$
+            L(p) = \prod_{i = 1}^{n} \binom{x_i - 1}{r - 1} p^r (1 - p)^{x_i - r} = \ab(\prod_{i = 1}^{n} \binom{x_i - 1}{r - 1}) p^{n r} (1 - p)^{\sum_{i = 1}^{n} x_i - n r}
+            $$
+            取对数并关于 $p$ 求导，令导数为 $0$：
+            $$
+            \frac{\dd{\ln L(p)}}{\dd{p}} = \frac{n r}{p} - \frac{\sum_{i = 1}^{n} x_i - n r}{1 - p} = 0
+            $$
+            解得 $p$ 的最大似然估计值为
+            $$
+            \hat{p} = \frac{n r}{\sum_{i = 1}^{n} x_i} = \frac{r}{\overline{x}}
+            $$
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.8
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 似然函数为
+            $$
+            L(\theta) = \prod_{i = 1}^{n} \theta x_i^{\theta - 1} = \theta^n \ab(\prod_{i = 1}^{n} x_i)^{\theta - 1}
+            $$
+            取对数得 $\ln L(\theta) = n \ln \theta + (\theta - 1) \sum_{i = 1}^{n} \ln x_i$。令
+            $$
+            \frac{\dd{\ln L(\theta)}}{\dd{\theta}} = \frac{n}{\theta} + \sum_{i = 1}^{n} \ln x_i = 0
+            $$
+            解得 $\hat{\theta} = - \frac{n}{\sum_{i = 1}^{n} \ln x_i}$。由最大似然估计的不变性，$U = \E^{-1 / \theta}$ 的最大似然估计值为
+            $$
+            \hat{U} = \E^{-1 / \hat{\theta}} = \exp\ab(\frac{1}{n} \sum_{i = 1}^{n} \ln x_i) = \ab(\prod_{i = 1}^{n} x_i)^{1 / n}
+            $$
+            \item[\textbf{2)}] 对总体 $N(\mu, 1)$，似然函数为
+            $$
+            L(\mu) = \frac{1}{(2 \pi)^{n / 2}} \exp\ab(- \frac{1}{2} \sum_{i = 1}^{n} (x_i - \mu)^2)
+            $$
+            令 $\frac{\dd{\ln L(\mu)}}{\dd{\mu}} = \sum_{i = 1}^{n} (x_i - \mu) = 0$，得 $\hat{\mu} = \overline{x}$。又 $\theta = \prob{X > 2} = 1 - \Phi(2 - \mu) = \Phi(\mu - 2)$，由不变性得 $\theta$ 的最大似然估计值为
+            $$
+            \hat{\theta} = \Phi(\overline{x} - 2)
+            $$
+            \item[\textbf{3)}] 对总体 $b(m, \theta)$，似然函数为
+            $$
+            L(\theta) = \ab(\prod_{i = 1}^{n} \binom{m}{x_i}) \theta^{\sum_{i = 1}^{n} x_i} (1 - \theta)^{n m - \sum_{i = 1}^{n} x_i}
+            $$
+            令 $\frac{\dd{\ln L(\theta)}}{\dd{\theta}} = \frac{\sum_{i = 1}^{n} x_i}{\theta} - \frac{n m - \sum_{i = 1}^{n} x_i}{1 - \theta} = 0$，解得 $\hat{\theta} = \frac{\overline{x}}{m}$。由 $\beta = 3 \theta - 1$ 及最大似然估计的不变性，得 $\beta$ 的最大似然估计值为
+            $$
+            \hat{\beta} = 3 \hat{\theta} - 1 = \frac{3 \overline{x}}{m} - 1
+            $$
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.10
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 由于 $X_{i + 1}$ 与 $X_i$ 独立同分布，有 $\expect{X_{i + 1} - X_i} = 0$ 及 $\variance{X_{i + 1} - X_i} = \variance{X_{i + 1}} + \variance{X_i} = 2 \sigma^2$，因此
+            $$
+            \expect{(X_{i + 1} - X_i)^2} = \variance{X_{i + 1} - X_i} + \ab(\expect{X_{i + 1} - X_i})^2 = 2 \sigma^2
+            $$
+            从而
+            $$
+            \expect{c \sum_{i = 1}^{n - 1} (X_{i + 1} - X_i)^2} = 2 (n - 1) c \sigma^2
+            $$
+            由无偏性条件 $2 (n - 1) c \sigma^2 = \sigma^2$，得 $c = \frac{1}{2 (n - 1)}$。
+            \item[\textbf{2)}] 由 $\expect{\overline{X}} = \mu$，$\variance{\overline{X}} = \frac{\sigma^2}{n}$ 及 $\expect{S^2} = \sigma^2$，得
+            $$
+            \expect{\overline{X}^2 - c S^2} = \variance{\overline{X}} + \ab(\expect{\overline{X}})^2 - c \expect{S^2} = \mu^2 + \ab(\frac{1}{n} - c) \sigma^2
+            $$
+            令其等于 $\mu^2$，得 $c = \frac{1}{n}$。
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.12
+    \begin{solution}
+        由于 $X_1, X_2, X_3, X_4$ 独立同分布且服从均值为 $\theta$ 的指数分布，因此 $\expect{X_i} = \theta$，$\variance{X_i} = \theta^2$。
+        \begin{enumerate}
+            \item[\textbf{1)}] 分别计算期望得
+            $$
+            \begin{gathered}
+                \expect{T_1} = \frac{1}{6} \cdot 2 \theta + \frac{1}{3} \cdot 2 \theta = \theta \\
+                \expect{T_2} = \frac{1}{5} (\theta + 2 \theta + 3 \theta + 4 \theta) = 2 \theta \ne \theta \\
+                \expect{T_3} = \frac{1}{4} \cdot 4 \theta = \theta
+            \end{gathered}
+            $$
+            因此 $T_1, T_3$ 是 $\theta$ 的无偏估计量。
+            \item[\textbf{2)}] 计算 $T_1, T_3$ 的方差得
+            $$
+            \begin{gathered}
+                \variance{T_1} = \frac{1}{36} \cdot 2 \theta^2 + \frac{1}{9} \cdot 2 \theta^2 = \frac{5}{18} \theta^2 \\
+                \variance{T_3} = \frac{1}{16} \cdot 4 \theta^2 = \frac{1}{4} \theta^2
+            \end{gathered}
+            $$
+            因为 $\variance{T_3} < \variance{T_1}$，所以 $T_3$ 较为有效。
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.16
+    \begin{solution}
+        样本容量 $n = 9$，置信水平 $1 - \alpha = 0.95$，即 $\alpha = 0.05$。计算得样本均值
+        $$
+        \overline{x} = \frac{1}{9} \sum_{i = 1}^{9} x_i = 6.0\ (\text{h})
+        $$
+        \begin{enumerate}
+            \item[\textbf{1)}] $\sigma = 0.6$ 已知，查表得 $z_{0.025} \approx 1.96$，故 $\mu$ 的置信区间为
+            $$
+            \ab(\overline{x} - z_{0.025} \frac{\sigma}{\sqrt{n}},\ \overline{x} + z_{0.025} \frac{\sigma}{\sqrt{n}}) = \ab(6.0 - 1.96 \times \frac{0.6}{3},\ 6.0 + 1.96 \times \frac{0.6}{3}) = (5.608, 6.392)
+            $$
+            \item[\textbf{2)}] $\sigma$ 未知，计算样本方差和样本标准差得
+            $$
+            s^2 = \frac{1}{8} \sum_{i = 1}^{9} (x_i - 6.0)^2 = \frac{2.64}{8} = 0.33, \qquad s = \sqrt{0.33} \approx 0.5745
+            $$
+            查表得 $t_{0.025}(8) \approx 2.3060$，故 $\mu$ 的置信区间为
+            $$
+            \ab(\overline{x} - t_{0.025}(8) \frac{s}{\sqrt{n}},\ \overline{x} + t_{0.025}(8) \frac{s}{\sqrt{n}}) \approx \ab(6.0 - 2.3060 \times \frac{0.5745}{3},\ 6.0 + 2.3060 \times \frac{0.5745}{3}) \approx (5.558, 6.442)
+            $$
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.18
+    \begin{solution}
+        样本容量 $n = 9$，样本标准差 $s = 11\ \text{m/s}$，置信水平 $1 - \alpha = 0.95$，即 $\alpha = 0.05$。取枢轴量 $K = \frac{(n - 1) S^2}{\sigma^2} = \frac{8 S^2}{\sigma^2} \sim \chi^2(8)$，得 $\sigma^2$ 的置信区间为
+        $$
+        \ab(\frac{8 s^2}{\chi^2_{0.025}(8)},\ \frac{8 s^2}{\chi^2_{0.975}(8)})
+        $$
+        查表得 $\chi^2_{0.025}(8) \approx 17.535$，$\chi^2_{0.975}(8) \approx 2.180$，代入 $8 s^2 = 8 \times 11^2 = 968$ 得
+        $$
+        \frac{968}{17.535} \approx 55.2039, \qquad \frac{968}{2.180} \approx 444.0367
+        $$
+        两端开方即得标准差 $\sigma$ 的置信水平为 $0.95$ 的置信区间为 $(7.43, 21.07)$（单位：$\text{m/s}$）。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.23
+    \begin{solution}
+        由题知两总体均服从正态分布且两样本相互独立，样本容量 $n_A = n_B = 10$，样本方差观测值分别为 $s_A^2 = 0.5419$，$s_B^2 = 0.6065$，置信水平 $1 - \alpha = 0.95$，即 $\alpha = 0.05$。
+
+        构造枢轴量
+        $$
+        F = \frac{S_A^2 / S_B^2}{\sigma_A^2 / \sigma_B^2} \sim F(n_A - 1, n_B - 1) = F(9, 9)
+        $$
+        由
+        $$
+        \prob{F_{1 - \alpha / 2}(9, 9) < \frac{S_A^2 / S_B^2}{\sigma_A^2 / \sigma_B^2} < F_{\alpha / 2}(9, 9)} = 1 - \alpha
+        $$
+        并利用 $F_{1 - \alpha / 2}(9, 9) = \frac{1}{F_{\alpha / 2}(9, 9)}$，解得 $\sigma_A^2 / \sigma_B^2$ 的置信水平为 $0.95$ 的置信区间为
+        $$
+        \ab(\frac{S_A^2}{S_B^2} \frac{1}{F_{0.025}(9, 9)},\ \frac{S_A^2}{S_B^2} F_{0.025}(9, 9))
+        $$
+        查表得 $F_{0.025}(9, 9) \approx 4.03$，代入观测值计算得
+        $$
+        \frac{0.5419}{0.6065 \times 4.03} \approx 0.2217, \qquad \frac{0.5419}{0.6065} \times 4.03 \approx 3.6008
+        $$
+        故 $\sigma_A^2 / \sigma_B^2$ 的置信水平为 $0.95$ 的置信区间为 $(0.2217, 3.6008)$。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 7.26
+    \begin{solution}
+        由题知总体服从正态分布 $N(\mu, \sigma^2)$，且 $\mu, \sigma^2$ 均未知，样本容量 $n = 16$，置信水平 $1 - \alpha = 0.95$，即 $\alpha = 0.05$。由样本数据计算得样本均值和样本方差分别为
+        $$
+        \overline{x} = \frac{1}{16} \sum_{i = 1}^{16} x_i = 41116.875, \qquad s^2 = \frac{1}{15} \sum_{i = 1}^{16} (x_i - \overline{x})^2 = 1813985.45
+        $$
+        从而样本标准差 $s \approx 1346.8428$。
+
+        取枢轴量 $T = \frac{\overline{X} - \mu}{S / \sqrt{n}} \sim t(n - 1) = t(15)$，由单侧置信下限公式得
+        $$
+        \underline{\mu} = \overline{x} - t_{0.05}(15) \frac{s}{\sqrt{16}}
+        $$
+        查表得 $t_{0.05}(15) \approx 1.7531$，代入得
+        $$
+        \underline{\mu} \approx 41116.875 - 1.7531 \times \frac{1346.8428}{4} \approx 40526.59
+        $$
+        故 $\mu$ 的置信水平为 $0.95$ 的单侧置信下限为 $40526.59\ \text{km}$。
+    \end{solution}
+\end{problem}

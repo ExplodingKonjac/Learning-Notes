@@ -1,0 +1,31 @@
+\section{图论 II}
+
+\subsection{路径}
+
+\begin{definition}
+    设 $G = \langle V, E, \Psi \rangle$ 是图，$n \in \NN,\ v_0, v_1, \dots, v_n \in V,\ e_1, e_2, \dots, e_n \in E$，且 $v_{i - 1}, v_i$ 分别是 $e_i$ 的起点和终点，那么称序列
+    $$
+    v_0, e_1, v_1, e_2, v_2, \dots, v_{n - 1}, e_n, v_n
+    $$
+    为图 $G$ 中 $v_0$ 到 $v_n$ 的\textbf{路径}，$n$ 称为该路径的\textbf{长度}。
+\end{definition}
+
+对于一条路径 $v_0, e_1, v_1, e_2, v_2, \dots, v_{n - 1}, e_n, v_n$：
+
+\begin{itemize}
+    \item 若 $v_0 = v_n$，称路径为\textbf{闭}的，否则成为\textbf{开}的；
+    \item 若 $e_i$ 互不相同，称路径为\textbf{简单}的；
+    \item 若 $v_i$ 互不相同，称路径为\textbf{基本}的。
+\end{itemize}
+
+容易得到一些推论：如果一个路径是基本的，那它一定是简单的。如果 $v_1, v_2$ 之间存在路径且 $v_1 \neq v_2$，那么 $v_1, v_2$ 之间一定存在一个基本路径。
+
+然后，我们可以定义图的连通性：
+
+\begin{definition}[无向图连通]
+    称无向图 $G = \langle V, E, \Psi \rangle$ 是\textbf{连通的}，当且仅当其任意两点 $v_1, v_2$ 之间都存在路径。
+\end{definition}
+
+\begin{definition}[有向图的连通]
+    对于有向图 $G = \langle V, E, \Psi \rangle$，若任意两点 $v_1, v_2$，都存在 $v_1 \to v_2$ 或者 $v_2 \to v_1$ 的路径，那么称图 $G$ \textbf{单向连通}；若存在 $v_1 \to v_2$ 和 $v_2 \to v_1$ 的路径，那么称图 $G$ \textbf{强联通}。
+\end{definition}

@@ -1,0 +1,51 @@
+\section{虚拟储存系统和总线}
+
+\subsection{作业}
+
+\begin{problem}
+    习题 1
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 归零制、不归零制、调相制、调频制；
+            \item[\textbf{2)}] 寻道时间、寻区时间；
+            \item[\textbf{3)}] 虚拟地址、物理地址；
+            \item[\textbf{4)}] 页式调度、段式调度、段页式调度；
+            \item[\textbf{5)}] 请求阶段、仲裁阶段、寻址阶段、信息传送阶段、状态返回。
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 2
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}]
+            $$
+            (2 \cdot 8 - 2) \cdot 204 \cdot 28 \cdot 512 \,\mathrm{B} = 40943616\,\mathrm{Byte} \approx 39.04\,\mathrm{MB}
+            $$
+            \item[\textbf{2)}]
+            $$
+            T_A = 10\,\mathrm{ms} + \frac{0.5\,\mathrm{r}}{7200 \,\mathrm{r / min}} \approx 14.17\,\mathrm{ms}
+            $$
+            \item[\textbf{3)}]
+            $$
+            V = (1\,\mathrm{r^{-1}} \cdot 28 \cdot 512\,\mathrm{B}) \cdot 7200 \,\mathrm{r / min} \approx 1.64 \,\mathrm{MB / s}
+            $$
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 3
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 页大小 $16\,\mathrm{KB}$，因此页内偏移量 $14$ 位，VPN $35 - 14 = 21$ 位，因此最多有 $2^{21}$ 页。
+            \item[\textbf{2)}] 实页号 $27 - 14 = 13$ 位，页表项位数 $13 + 1 + 1 + 3 + 3 = 21$ 位。
+            \item[\textbf{3)}] 页表占用空间：
+            $$
+            \frac{2^{21} \cdot 21}{8} \,\mathrm{B} \approx 5.25\,\mathrm{MB}
+            $$
+            \item[\textbf{4)}] TLB 共有 $128 / 4 = 32$ 组。21 位虚页号中包含 $5$ 位组地址 和 $16$ 位为 Tag。TLB 每个表项有 $16 + 21 = 37$ 位。TLB 最小容量为 $37 \times 128 = 4736$ 位。
+        \end{enumerate}
+    \end{solution}
+\end{problem}

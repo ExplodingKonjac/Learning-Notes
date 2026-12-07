@@ -1,0 +1,286 @@
+\section{假设检验}
+
+\subsection{基本概念}
+
+对一个或多个总体的概率分布或参数提出某种判断，称为\textbf{假设}。为了判断所作的假设是否正确，我们从总体中抽取样本，根据样本的取值按一定的原则进行检验，再决定接受还是拒绝该假设，这就是\textbf{假设检验}。
+
+假设检验的理论依据是实际推断原理，即\textbf{小概率原理}：小概率事件在一次试验中几乎不会发生。
+
+在假设检验中，待检验的假设称为\textbf{原假设}（或\textbf{零假设}），记做 $H_0$；与它对立的假设称为\textbf{备择假设}，记做 $H_1$。如果备择假设形如 $H_1: \theta \ne \theta_0$，称为\textbf{双侧检验}；如果备择假设形如 $H_1: \theta > \theta_0$ 或 $H_1: \theta < \theta_0$，则分别称为\textbf{右边检验}与\textbf{左边检验}，统称为\textbf{单侧检验}。
+
+当样本落入某个区域时我们拒绝 $H_0$，这个区域称为检验的\textbf{拒绝域}；反之则接受 $H_0$，对应的区域称为\textbf{接受域}。
+
+由于判断完全取决于样本值，检验可能犯两类错误：
+\begin{itemize}
+    \item \textbf{第一类错误}（弃真错误）：$H_0$ 实际上为真，但拒绝了 $H_0$，其概率记做 $\alpha$；
+    \item \textbf{第二类错误}（取伪错误）：$H_0$ 实际上为假，但接受了 $H_0$，其概率记做 $\beta$。
+\end{itemize}
+
+在样本容量给定的情形下，$\alpha$ 与 $\beta$ 不可能同时很小，降低其中一个往往会使另一个增大。假设检验通常先控制犯第一类错误的概率不超过给定的 $\alpha$，在此前提下尽量减小 $\beta$；要进一步降低 $\beta$，一般需要增大样本容量。
+
+在这种原则下，拒绝 $H_0$ 的决策会更加慎重，即 $H_0$ 得到了特别的保护。因此，通常把有把握或有经验的结论作为原假设，或者让后果更严重的错误成为第一类错误；同时 $H_0$ 中必须带有等号，以保证在 $H_0$ 成立时能够确定检验统计量的分布。
+
+以下分位点采用\textbf{下 $\alpha$ 分位数}记号，即满足 $\prob{X \le x_\alpha} = \alpha$ 的点 $x_\alpha$。
+
+假设检验的一般步骤为：
+\begin{enumerate}
+    \item 根据实际问题建立原假设 $H_0$ 与备择假设 $H_1$。
+    \item 在 $H_0$ 为真时，选取一个分布已知的检验统计量 $V$，并由 $H_1$ 确定拒绝域的形式。
+    \item 给定显著性水平 $\alpha$，确定对应的拒绝域：双侧检验为 $V \le V_{\alpha / 2}$ 或 $V \ge V_{1 - \alpha / 2}$；右边检验为 $V \ge V_{1 - \alpha}$；左边检验为 $V \le V_{\alpha}$。
+    \item 根据样本值计算出统计量的值，若落在拒绝域内则拒绝 $H_0$，否则接受 $H_0$。
+\end{enumerate}
+
+\subsection{单个正态总体的假设检验}
+
+设总体 $X \sim N(\mu, \sigma^2)$，$\overline{X}$ 为样本均值，$S^2 = \frac{1}{n - 1} \sum_{i = 1}^{n} (X_i - \overline{X})^2$ 为样本方差：
+
+\begin{enumerate}
+    \item $\sigma^2$ 已知，检验 $\mu$（$Z$ 检验）：在 $H_0: \mu = \mu_0$（或 $\mu \le \mu_0$、$\mu \ge \mu_0$）下，取 $U = \frac{\overline{X} - \mu_0}{\sigma / \sqrt{n}} \sim N(0, 1)$。
+    \item $\sigma^2$ 未知，检验 $\mu$（$T$ 检验）：在 $H_0$ 下，取 $T = \frac{\overline{X} - \mu_0}{S / \sqrt{n}} \sim t(n - 1)$。
+    \item $\mu$ 未知，检验 $\sigma^2$（$\chi^2$ 检验）：在 $H_0: \sigma^2 = \sigma_0^2$（或 $\sigma^2 \le \sigma_0^2$、$\sigma^2 \ge \sigma_0^2$）下，取 $\chi^2 = \frac{(n - 1) S^2}{\sigma_0^2} \sim \chi^2(n - 1)$。
+    \item $\mu$ 已知，检验 $\sigma^2$（$\chi^2$ 检验）：在 $H_0$ 下，取 $\chi^2 = \sum_{i = 1}^{n} \ab(\frac{X_i - \mu}{\sigma_0})^2 \sim \chi^2(n)$。
+\end{enumerate}
+
+\subsection{两个正态总体的假设检验}
+
+设 $(X_1, \dots, X_{n_1})$ 与 $(Y_1, \dots, Y_{n_2})$ 分别是来自正态总体 $N(\mu_1, \sigma_1^2)$ 与 $N(\mu_2, \sigma_2^2)$ 的样本，且两样本相互独立：
+
+\begin{enumerate}
+    \item $\sigma_1^2 = \sigma_2^2 = \sigma^2$ 未知，检验 $\mu_1 - \mu_2$（$T$ 检验）：记合并样本方差
+    $$
+    S_w^2 = \frac{(n_1 - 1) S_1^2 + (n_2 - 1) S_2^2}{n_1 + n_2 - 2}
+    $$
+    在 $H_0: \mu_1 - \mu_2 = \delta$（或 $\le \delta$、$\ge \delta$）下，取
+    $$
+    T = \frac{(\overline{X} - \overline{Y}) - \delta}{S_w \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t(n_1 + n_2 - 2)
+    $$
+    \item $\mu_1, \mu_2, \sigma_1^2, \sigma_2^2$ 均未知，检验 $\sigma_1^2$ 与 $\sigma_2^2$（$F$ 检验）：在 $H_0: \sigma_1^2 = \sigma_2^2$（或 $\le$、$\ge$）下，取
+    $$
+    F = \frac{S_1^2}{S_2^2} \sim F(n_1 - 1, n_2 - 1)
+    $$
+\end{enumerate}
+
+\subsection{假设检验与区间估计}
+
+假设检验与区间估计之间存在\textbf{对偶关系}：二者构造过程中所使用的检验统计量与枢轴量往往是同一个函数；在相同的显著性水平 $\alpha$（即置信度 $1 - \alpha$）下，假设检验的接受域与参数的置信区间相互对应。
+
+设 $(\underline{\theta}, \overline{\theta})$ 为 $\theta$ 的置信度为 $1 - \alpha$ 的置信区间，那么对于显著性水平为 $\alpha$ 的双侧检验 $H_0: \theta = \theta_0,\ H_1: \theta \ne \theta_0$，有
+$$
+\theta_0 \in (\underline{\theta}, \overline{\theta}) \iff \text{接受 } H_0
+$$
+单侧置信区间与对应的单侧假设检验也具有相同的对偶关系。
+
+\subsection{$p$ 值法}
+
+假设检验问题的 \textbf{$p$ 值}是由检验统计量的样本观察值得出的原假设可被拒绝的\textbf{最小显著性水平}。也就是说，$p$ 值是在 $H_0$ 为真时，观测到比当前所得统计量更极端的值的概率。
+
+对于给定的显著性水平 $\alpha$：
+\begin{itemize}
+    \item 若 $p \le \alpha$，则在显著性水平 $\alpha$ 下拒绝 $H_0$；
+    \item 若 $p > \alpha$，则在显著性水平 $\alpha$ 下接受 $H_0$。
+\end{itemize}
+
+\subsection{作业}
+
+\begin{problem}
+    习题 8.1
+    \begin{solution}
+        样本容量 $n = 5$，$\alpha = 0.01$，待检验假设为
+        $$
+        H_0: \mu = 3.25, \qquad H_1: \mu \ne 3.25
+        $$
+        由样本数据计算得样本均值和样本方差分别为
+        $$
+        \overline{x} = \frac{1}{5} \sum_{i = 1}^{5} x_i = 3.252, \qquad s^2 = \frac{1}{4} \sum_{i = 1}^{5} (x_i - \overline{x})^2 = 0.00017
+        $$
+        从而 $s \approx 0.0130$。采用 $T$ 检验，统计量观测值为
+        $$
+        t = \frac{\overline{x} - \mu_0}{s / \sqrt{n}} = \frac{3.252 - 3.25}{0.0130 / \sqrt{5}} \approx 0.343
+        $$
+        查表得 $t_{0.995}(4) \approx 4.6041$。由于 $\abs{t} = 0.343 < 4.6041$，未落入拒绝域，故接受 $H_0$，即认为这批矿砂的镍含量均值为 $3.25\%$。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.3
+    \begin{solution}
+        样本容量 $n = 25$，$\overline{x} = 950\ \text{h}$，$\sigma = 100\ \text{h}$，$\alpha = 0.05$，待检验假设为
+        $$
+        H_0: \mu \ge 1000, \qquad H_1: \mu < 1000
+        $$
+        $\sigma$ 已知，采用 $Z$ 检验，统计量观测值为
+        $$
+        u = \frac{\overline{x} - \mu_0}{\sigma / \sqrt{n}} = \frac{950 - 1000}{100 / \sqrt{25}} = -2.5
+        $$
+        查表得 $z_{0.05} \approx -1.645$。由于 $u = -2.5 < -1.645$，落入拒绝域内，故拒绝 $H_0$，即认为这批元件不合格。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.4
+    \begin{solution}
+        样本容量 $n = 20$，$\alpha = 0.05$，待检验假设为
+        $$
+        H_0: \mu \le 10, \qquad H_1: \mu > 10
+        $$
+        由样本数据计算得
+        $$
+        \overline{x} = \frac{1}{20} \sum_{i = 1}^{20} x_i = 10.2, \qquad s^2 = \frac{1}{19} \sum_{i = 1}^{20} (x_i - \overline{x})^2 = 0.26
+        $$
+        从而 $s \approx 0.5099$。采用 $T$ 检验，统计量观测值为
+        $$
+        t = \frac{\overline{x} - \mu_0}{s / \sqrt{n}} = \frac{10.2 - 10}{0.5099 / \sqrt{20}} \approx 1.754
+        $$
+        查表得 $t_{0.95}(19) \approx 1.7291$。由于 $t = 1.754 > 1.7291$，落入拒绝域内，故拒绝 $H_0$，即可以认为装配时间的均值 $\mu$ 显著大于 $10$。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.5
+    \begin{solution}
+        样本容量 $n = 17$，$\alpha = 0.05$，待检验假设为
+        $$
+        H_0: \mu \ge 21, \qquad H_1: \mu < 21
+        $$
+        由样本数据计算得
+        $$
+        \overline{x} = \frac{1}{17} \sum_{i = 1}^{17} x_i = 20.0, \qquad s^2 = \frac{1}{16} \sum_{i = 1}^{17} (x_i - \overline{x})^2 = 15.875
+        $$
+        从而 $s \approx 3.9843$。采用 $T$ 检验，统计量观测值为
+        $$
+        t = \frac{\overline{x} - \mu_0}{s / \sqrt{n}} = \frac{20.0 - 21}{3.9843 / \sqrt{17}} \approx -1.035
+        $$
+        查表得 $t_{0.05}(16) \approx -1.7459$。由于 $t = -1.035 > -1.7459$，未落入拒绝域，故接受 $H_0$，即认为这批罐头符合要求。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.7
+    \begin{solution}
+        两样本容量分别为 $n_1 = 12$，$n_2 = 12$，$\alpha = 0.05$，待检验假设为
+        $$
+        H_0: \mu_1 - \mu_2 \le 2, \qquad H_1: \mu_1 - \mu_2 > 2
+        $$
+        由样本数据计算得
+        $$
+        \overline{x} = 5.25, \quad s_1^2 = \frac{41}{44} \approx 0.9318, \qquad \overline{y} = 1.50, \quad s_2^2 = 1.0000
+        $$
+        合并样本方差为
+        $$
+        s_w^2 = \frac{11 s_1^2 + 11 s_2^2}{12 + 12 - 2} = \frac{85}{88} \approx 0.9659
+        $$
+        从而 $s_w \approx 0.9828$。计算 $T$ 统计量观测值：
+        $$
+        t = \frac{(\overline{x} - \overline{y}) - 2}{s_w \sqrt{\frac{1}{12} + \frac{1}{12}}} = \frac{5.25 - 1.50 - 2}{0.9828 \times \sqrt{\frac{1}{6}}} \approx 4.362
+        $$
+        查表得 $t_{0.95}(22) \approx 1.7171$。由于 $t = 4.362 > 1.7171$，落入拒绝域内，故拒绝 $H_0$，即认为 $\mu_1 - \mu_2 > 2$。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.11
+    \begin{solution}
+        样本容量 $n = 10$，$\sigma_0 = 14\ \text{cm}$，$\alpha = 0.01$，待检验假设为
+        $$
+        H_0: \sigma^2 \ge 14^2, \qquad H_1: \sigma^2 < 14^2
+        $$
+        由样本数据计算得 $\overline{x} = 98.7$，$s^2 = \frac{218.1}{9} \approx 24.2333$。采用 $\chi^2$ 检验，统计量观测值为
+        $$
+        \chi^2 = \frac{(n - 1) s^2}{\sigma_0^2} = \frac{218.1}{196} \approx 1.113
+        $$
+        查表得 $\chi^2_{0.01}(9) \approx 2.0879$。由于 $\chi^2 = 1.113 < 2.0879$，落入拒绝域内，故拒绝 $H_0$，即认为提纯后的群体比原群体整齐。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.12
+    \begin{solution}
+        样本容量 $n = 9$，$s = 0.007\ \Omega$，$\sigma_0 = 0.005\ \Omega$，$\alpha = 0.05$，待检验假设为
+        $$
+        H_0: \sigma^2 \le 0.005^2, \qquad H_1: \sigma^2 > 0.005^2
+        $$
+        采用 $\chi^2$ 检验，统计量观测值为
+        $$
+        \chi^2 = \frac{(n - 1) s^2}{\sigma_0^2} = \frac{8 \times 0.007^2}{0.005^2} = 15.68
+        $$
+        查表得 $\chi^2_{0.95}(8) \approx 15.5073$。由于 $\chi^2 = 15.68 > 15.5073$，落入拒绝域内，故拒绝 $H_0$，即认为这批导线的标准差显著地偏大。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.17
+    \begin{solution}
+        两样本容量均为 $n_1 = n_2 = 10$，$\alpha = 0.05$。计算得
+        $$
+        \overline{x} = 99.2, \quad s_1^2 = \frac{7.6}{9} \approx 0.8444, \qquad \overline{y} = 98.9, \quad s_2^2 = \frac{6.9}{9} \approx 0.7667
+        $$
+        \begin{enumerate}
+            \item[\textbf{1)}] 检验 $H_0: \sigma_1^2 = \sigma_2^2,\ H_1: \sigma_1^2 \ne \sigma_2^2$。计算 $F$ 统计量观测值：
+            $$
+            F = \frac{s_1^2}{s_2^2} = \frac{7.6}{6.9} \approx 1.101
+            $$
+            查表得 $F_{0.025}(9, 9) \approx 0.2484$，$F_{0.975}(9, 9) \approx 4.0260$。由于 $0.2484 < 1.101 < 4.0260$，未落入拒绝域，故接受 $H_0$。
+            \item[\textbf{2)}] 检验 $H_0': \mu_1 = \mu_2,\ H_1': \mu_1 \ne \mu_2$。合并样本方差为
+            $$
+            s_w^2 = \frac{9 s_1^2 + 9 s_2^2}{10 + 10 - 2} = \frac{7.6 + 6.9}{18} \approx 0.8056
+            $$
+            从而 $s_w \approx 0.8975$。计算 $T$ 统计量观测值：
+            $$
+            t = \frac{\overline{x} - \overline{y}}{s_w \sqrt{\frac{1}{10} + \frac{1}{10}}} = \frac{99.2 - 98.9}{0.8975 \times \sqrt{0.2}} \approx 0.747
+            $$
+            查表得 $t_{0.975}(18) \approx 2.1009$。由于 $\abs{t} = 0.747 < 2.1009$，未落入拒绝域，故接受 $H_0'$。
+        \end{enumerate}
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.20
+    \begin{solution}
+        已知 $\sigma^2 = 2.5$，$\alpha = 0.05$，左边检验 $H_0: \mu \ge 15,\ H_1: \mu < 15$ 的拒绝域为
+        $$
+        \frac{\overline{X} - 15}{\sigma / \sqrt{n}} \le z_{0.05} \iff \overline{X} \le 15 + z_{0.05} \frac{\sigma}{\sqrt{n}}
+        $$
+        当 $\mu \le 13$ 时，犯第二类错误的概率在 $\mu = 13$ 处取得最大值，由题意要求
+        $$
+        \prob{\overline{X} > 15 + z_{0.05} \frac{\sigma}{\sqrt{n}} \;\middle|\; \mu = 13} = 1 - \Phi\ab(\frac{15 - 13}{\sigma / \sqrt{n}} + z_{0.05}) \le \beta = 0.05
+        $$
+        即 $\frac{2 \sqrt{n}}{\sigma} + z_{0.05} \ge z_{0.95}$。利用 $z_{0.05} = -z_{0.95} \approx -1.645$，解得
+        $$
+        n \ge z_{0.95}^2 \sigma^2 \approx 1.645^2 \times 2.5 \approx 6.765
+        $$
+        故所需的最小样本容量为 $n = 7$。
+    \end{solution}
+\end{problem}
+
+\begin{problem}
+    习题 8.28
+    \begin{solution}
+        \begin{enumerate}
+            \item[\textbf{1)}] 样本总数为 $n = \sum f_i = 130$，样本总和为 $\sum x_i f_i = 363$。似然函数为
+            $$
+            L(p) = \prod_{i = 1}^{n} p^{x_i - 1} (1 - p) = p^{\sum_{i = 1}^{n} x_i - n} (1 - p)^n
+            $$
+            取对数并关于 $p$ 求导，令导数为 $0$：
+            $$
+            \frac{\dd{\ln L(p)}}{\dd{p}} = \frac{\sum_{i = 1}^{n} x_i - n}{p} - \frac{n}{1 - p} = 0
+            $$
+            解得 $p$ 的最大似然估计值为
+            $$
+            \hat{p} = \frac{\sum_{i = 1}^{n} x_i - n}{\sum_{i = 1}^{n} x_i} = \frac{363 - 130}{363} = \frac{233}{363} \approx 0.6419
+            $$
+            \item[\textbf{2)}] 取 $\hat{p}_k = \hat{p}^{k - 1} (1 - \hat{p})$（$k = 1, \dots, 6$），并将 $x \ge 7$ 合并为一组（此时 $\hat{p}_{\ge 7} = \hat{p}^6$），使每组理论频数均不小于 $5$：
+            \begin{center}
+                \begin{mytable}{cccccccc}
+                    $x$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $\ge 7$ \\
+                    实际频数 $f_i$ & $48$ & $31$ & $20$ & $9$ & $6$ & $5$ & $11$ \\
+                    理论频数 $n \hat{p}_i$ & $46.556$ & $29.883$ & $19.181$ & $12.312$ & $7.903$ & $5.073$ & $9.092$ \\
+                \end{mytable}
+            \end{center}
+            计算卡方拟合优度检验统计量：
+            $$
+            \chi^2 = \sum_{i = 1}^{7} \frac{(f_i - n \hat{p}_i)^2}{n \hat{p}_i} \approx 1.872
+            $$
+            组数为 $7$，未知参数个数为 $1$，自由度为 $7 - 1 - 1 = 5$。查表得 $\chi^2_{0.95}(5) \approx 11.0705$。由于 $\chi^2 = 1.872 < 11.0705$，未落入拒绝域，故接受 $H_0$。
+        \end{enumerate}
+    \end{solution}
+\end{problem}
